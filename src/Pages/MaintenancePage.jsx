@@ -1,16 +1,29 @@
 
-import { Mail, Phone, MapPin } from "lucide-react";
+import {
+  ArrowUpRight,
+  Clock3,
+  Leaf,
+  Mail,
+  Phone,
+  Wrench,
+  Sparkles,
+} from "lucide-react";
 
 const MaintenancePage = () => {
   return (
-    <main className="relative flex min-h-screen flex-col overflow-hidden bg-[#FFFDF8] text-[#193B26]">
+    <main className="relative flex min-h-screen flex-col overflow-hidden bg-[#193B26] text-[#FFF9EE]">
 
-      {/* Logo */}
-      <header className="flex justify-center px-5 pt-10 sm:pt-12">
+      {/* Background Decoration */}
+      <div className="pointer-events-none absolute -right-40 -top-40 h-[600px] w-[600px] rounded-full border border-white/[0.06]" />
+      <div className="pointer-events-none absolute -right-20 -top-20 h-[360px] w-[360px] rounded-full border border-white/[0.06]" />
+      <div className="pointer-events-none absolute -bottom-48 -left-40 h-[500px] w-[500px] rounded-full border border-white/[0.06]" />
+
+      {/* Header */}
+      <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-7 sm:px-10 lg:px-14">
         <a href="/" className="flex items-center gap-3">
           <img
             src="/gheelagbeicon.png"
-            alt="GheeLagbe Logo"
+            alt="GheeLagbe"
             className="h-11 w-11 rounded-xl object-contain"
           />
 
@@ -18,121 +31,133 @@ const MaintenancePage = () => {
             <h1 className="font-heading text-2xl font-bold tracking-tight">
               Ghee<span className="text-[#D9A441]">Lagbe</span>
             </h1>
-            <p className="text-[9px] font-semibold uppercase tracking-[0.22em] text-[#6F746B]">
-              Pure food, trusted tradition
+            <p className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.25em] text-white/45">
+              Purity · Tradition · Trust
             </p>
           </div>
         </a>
+
+        <div className="hidden items-center gap-2 rounded-full border border-white/15 px-4 py-2 sm:flex">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-[#D9A441]" />
+          <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/65">
+            Under maintenance
+          </span>
+        </div>
       </header>
 
-      {/* Main Message */}
-      <section className="flex flex-1 flex-col items-center justify-center px-5 pb-10 pt-20 text-center sm:pt-16">
+      {/* Main Content */}
+      <section className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-14 px-6 py-14 sm:px-10 md:grid-cols-2 lg:gap-20 lg:px-14 lg:py-20">
 
-        <span className="mb-6 inline-flex items-center rounded-full border border-[#D9A441]/30 bg-[#D9A441]/10 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9A722B]">
-          Website Maintenance
-        </span>
+        {/* Left Content */}
+        <div className="max-w-2xl">
 
-        <h2 className="max-w-2xl font-heading text-4xl font-bold leading-tight tracking-tight sm:text-5xl md:text-6xl">
-          We're making things
-          <br />
-          <span className="text-[#D9A441]">better for you.</span>
-        </h2>
+          <div className="mb-8 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-[#D9A441]">
+            <Sparkles size={14} />
+            Something better is coming
+          </div>
 
-        <p className="mt-6 max-w-lg text-sm leading-7 text-[#6F746B] sm:text-base">
-          Our website is currently undergoing scheduled maintenance.
-          We're working behind the scenes to improve your shopping
-          experience. We apologize for the inconvenience and
-          appreciate your patience.
-        </p>
+          <h2 className="font-heading text-5xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl xl:text-[82px]">
+            A little
+            <br />
+            patience,
+            <br />
+            <span className="text-[#D9A441]">a better</span>
+            <br />
+            experience.
+          </h2>
 
-        {/* Contact Buttons */}
-        <div className="mt-9 flex items-center justify-center gap-4">
+          <p className="mt-8 max-w-lg text-sm leading-8 text-white/60 sm:text-base">
+            We're making some improvements to bring you a better
+            shopping experience. Our website is temporarily
+            unavailable while we work behind the scenes.
+          </p>
 
-          <a
-            href="mailto:hello@gheelagbe.com"
-            aria-label="Email GheeLagbe"
-            title="Email us"
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#193B26] text-white transition hover:-translate-y-1 hover:bg-[#254D32]"
-          >
-            <Mail size={19} />
-          </a>
+          <div className="mt-9 flex flex-wrap items-center gap-4">
 
-          <a
-            href="tel:+8801644945406"
-            aria-label="Call GheeLagbe"
-            title="Call us"
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#263F35] text-white transition hover:-translate-y-1 hover:bg-[#193B26]"
-          >
-            <Phone size={19} />
-          </a>
+            <a
+              href="mailto:hello@gheelagbe.com"
+              className="inline-flex items-center gap-3 rounded-full bg-[#D9A441] px-6 py-3.5 text-sm font-semibold text-[#193B26] transition hover:-translate-y-1 hover:bg-[#E8BD69]"
+            >
+              Get in touch
+              <ArrowUpRight size={17} />
+            </a>
 
-          <div
-            aria-label="Located in Bangladesh"
-            title="Bangladesh"
-            className="flex h-12 w-12 items-center justify-center rounded-full bg-[#D9A441] text-white"
-          >
-            <MapPin size={19} />
+            <a
+              href="tel:+8801644945406"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-medium text-white/80 transition hover:border-[#D9A441] hover:text-[#D9A441]"
+            >
+              <Phone size={15} />
+              Call us
+            </a>
+
           </div>
 
         </div>
 
-        <p className="mt-5 text-xs tracking-wide text-[#8A8D82]">
-          Thank you for your patience.
-        </p>
+        {/* Right Illustration Panel */}
+        <div className="relative mx-auto flex aspect-square w-full max-w-[470px] items-center justify-center">
+
+          {/* Outer Rings */}
+          <div className="absolute inset-0 rounded-full border border-white/10" />
+          <div className="absolute inset-[9%] rounded-full border border-white/10" />
+          <div className="absolute inset-[19%] rounded-full border border-white/[0.08]" />
+
+          {/* Main Circle */}
+          <div className="relative flex h-[68%] w-[68%] flex-col items-center justify-center rounded-full bg-[#254D32] shadow-[0_30px_100px_rgba(0,0,0,0.25)]">
+
+            <div className="absolute inset-3 rounded-full border border-[#D9A441]/20" />
+
+            <div className="relative flex h-24 w-24 items-center justify-center rounded-3xl border border-[#D9A441]/30 bg-[#193B26] sm:h-28 sm:w-28">
+              <Leaf size={52} strokeWidth={1.2} className="text-[#D9A441]" />
+            </div>
+
+            <h3 className="mt-7 font-heading text-2xl font-semibold">
+              Growing better
+            </h3>
+
+            <p className="mt-2 text-xs tracking-wide text-white/45">
+              For your everyday table
+            </p>
+          </div>
+
+          {/* Floating Maintenance Icon */}
+          <div className="absolute right-[7%] top-[16%] flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-[#315C3C] shadow-xl sm:h-16 sm:w-16">
+            <Wrench size={25} className="text-[#D9A441]" />
+          </div>
+
+          {/* Floating Clock */}
+          <div className="absolute bottom-[14%] left-[5%] flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-[#315C3C] shadow-xl sm:h-16 sm:w-16">
+            <Clock3 size={25} className="text-[#D9A441]" />
+          </div>
+
+          {/* Floating Sparkle */}
+          <div className="absolute left-[14%] top-[12%] text-[#D9A441]/70">
+            <Sparkles size={22} />
+          </div>
+
+          <div className="absolute bottom-[17%] right-[12%] h-3 w-3 rounded-full bg-[#D9A441]" />
+
+        </div>
       </section>
 
-      {/* Decorative Disconnected Plug Illustration */}
-      <div className="pointer-events-none w-full overflow-hidden" aria-hidden="true">
-        <svg
-          viewBox="0 0 1200 230"
-          className="block h-auto w-full min-w-[650px]"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          {/* Left cable */}
-          <path
-            d="M0 105 H145 C175 105 175 145 205 145 H390"
-            stroke="#D9A441"
-            strokeWidth="17"
-            strokeLinecap="round"
-          />
+      {/* Bottom Footer */}
+      <footer className="relative z-10 border-t border-white/10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-6 text-center sm:px-10 md:flex-row lg:px-14">
 
-          {/* Left plug body */}
-          <rect x="390" y="96" width="135" height="98" rx="18" fill="#254D32" />
-          <rect x="410" y="96" width="65" height="98" fill="#39764A" />
-          <rect x="510" y="117" width="38" height="55" rx="7" fill="#193B26" />
+          <p className="text-[11px] tracking-wide text-white/40">
+            © {new Date().getFullYear()} GheeLagbe. All rights reserved.
+          </p>
 
-          {/* Left plug pins */}
-          <path d="M525 117 H568 Q584 117 584 133 V140 H525 Z" fill="#D9A441" />
-          <path d="M525 155 H568 Q584 155 584 171 V178 H525 Z" fill="#D9A441" />
+          <div className="flex items-center gap-2 text-[11px] text-white/40">
+            <Mail size={13} />
+            hello@gheelagbe.com
+          </div>
 
-          {/* Right plug pins */}
-          <path d="M675 117 H632 Q616 117 616 133 V140 H675 Z" fill="#D9A441" />
-          <path d="M675 155 H632 Q616 155 616 171 V178 H675 Z" fill="#D9A441" />
+          <p className="text-[10px] uppercase tracking-[0.2em] text-[#D9A441]/70">
+            Made with care in Bangladesh
+          </p>
 
-          {/* Right plug body */}
-          <rect x="675" y="96" width="135" height="98" rx="18" fill="#254D32" />
-          <rect x="675" y="96" width="65" height="98" fill="#39764A" />
-          <rect x="675" y="117" width="38" height="55" rx="7" fill="#193B26" />
-
-          {/* Right cable */}
-          <path
-            d="M810 145 H995 C1025 145 1025 105 1055 105 H1200"
-            stroke="#D9A441"
-            strokeWidth="17"
-            strokeLinecap="round"
-          />
-
-          {/* Decorative connector gap */}
-          <circle cx="600" cy="145" r="5" fill="#D9A441" opacity=".6" />
-        </svg>
-      </div>
-
-      {/* Copyright */}
-      <footer className="px-5 pb-6 pt-3 text-center">
-        <p className="text-[10px] tracking-wide text-[#999B91]">
-          © {new Date().getFullYear()} GheeLagbe. All rights reserved.
-        </p>
+        </div>
       </footer>
 
     </main>
