@@ -151,3 +151,73 @@
 .border-default {
   border-color: var(--color-border);
 }
+
+
+
+
+/* =================================
+   GheeLagbe Custom Cursor
+================================= */
+
+.custom-cursor-ring,
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 99999;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.custom-cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #D9A441;
+  background: rgba(217, 164, 65, 0.06);
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.custom-cursor-dot {
+  width: 7px;
+  height: 7px;
+  background: #D9A441;
+  box-shadow: 0 0 10px rgba(217, 164, 65, 0.35);
+  transition: opacity 0.2s ease;
+}
+
+/* Hovering over interactive elements */
+.custom-cursor-ring.cursor-hover {
+  width: 55px;
+  height: 55px;
+  background: rgba(217, 164, 65, 0.13);
+  border-color: #D9A441;
+}
+
+/* Click animation */
+.custom-cursor-ring.cursor-click {
+  width: 25px;
+  height: 25px;
+  background: rgba(217, 164, 65, 0.25);
+}
+
+/* Hide native cursor only on desktop mouse devices */
+@media (hover: hover) and (pointer: fine) {
+  html.gheelagbe-custom-cursor,
+  html.gheelagbe-custom-cursor body,
+  html.gheelagbe-custom-cursor body * {
+    cursor: none !important;
+  }
+
+  /* Preserve text-selection and input cursor */
+  html.gheelagbe-custom-cursor input,
+  html.gheelagbe-custom-cursor textarea,
+  html.gheelagbe-custom-cursor [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
