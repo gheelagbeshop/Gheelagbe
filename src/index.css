@@ -155,58 +155,132 @@
 
 
 
-/* =================================
-   GheeLagbe Custom Cursor
-================================= */
+/* =========================================
+   GHEELAGBE PREMIUM CUSTOM CURSOR
+========================================= */
 
+.custom-cursor-outer,
 .custom-cursor-ring,
 .custom-cursor-dot {
   position: fixed;
   top: 0;
   left: 0;
   pointer-events: none;
-  z-index: 99999;
   border-radius: 50%;
-  will-change: transform;
+  z-index: 99999;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.25s ease;
 }
 
+/* Outer trailing glow */
+.custom-cursor-outer {
+  width: 65px;
+  height: 65px;
+  background: radial-gradient(
+    circle,
+    rgba(217, 164, 65, 0.12) 0%,
+    rgba(217, 164, 65, 0.04) 45%,
+    transparent 75%
+  );
+  filter: blur(5px);
+}
+
+/* Main ring */
 .custom-cursor-ring {
-  width: 36px;
-  height: 36px;
-  border: 1.5px solid #D9A441;
-  background: rgba(217, 164, 65, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(217, 164, 65, 0.85);
+  background: rgba(217, 164, 65, 0.045);
+  box-shadow:
+    0 0 12px rgba(217, 164, 65, 0.08),
+    inset 0 0 10px rgba(217, 164, 65, 0.04);
+  backdrop-filter: blur(2px);
   transition:
-    width 0.25s ease,
-    height 0.25s ease,
-    background 0.25s ease,
-    border-color 0.25s ease,
-    opacity 0.2s ease;
+    width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    opacity 0.25s ease;
 }
 
+/* Gold center */
 .custom-cursor-dot {
   width: 7px;
   height: 7px;
   background: #D9A441;
-  box-shadow: 0 0 10px rgba(217, 164, 65, 0.35);
-  transition: opacity 0.2s ease;
+  box-shadow:
+    0 0 8px rgba(217, 164, 65, 0.9),
+    0 0 20px rgba(217, 164, 65, 0.45);
+  transition:
+    width 0.2s ease,
+    height 0.2s ease,
+    opacity 0.25s ease;
 }
 
-/* Hovering over interactive elements */
+/* Visible state */
+.custom-cursor-outer.cursor-visible,
+.custom-cursor-ring.cursor-visible,
+.custom-cursor-dot.cursor-visible {
+  opacity: 1;
+}
+
+/* Hover state */
 .custom-cursor-ring.cursor-hover {
-  width: 55px;
-  height: 55px;
-  background: rgba(217, 164, 65, 0.13);
+  width: 76px;
+  height: 76px;
   border-color: #D9A441;
+  background: rgba(217, 164, 65, 0.12);
+  box-shadow:
+    0 0 25px rgba(217, 164, 65, 0.18),
+    inset 0 0 20px rgba(217, 164, 65, 0.08);
 }
 
-/* Click animation */
+.custom-cursor-outer.cursor-hover {
+  width: 95px;
+  height: 95px;
+  background: radial-gradient(
+    circle,
+    rgba(217, 164, 65, 0.16),
+    transparent 70%
+  );
+}
+
+.custom-cursor-dot.cursor-click {
+  width: 12px;
+  height: 12px;
+}
+
+/* Click state */
 .custom-cursor-ring.cursor-click {
   width: 25px;
   height: 25px;
-  background: rgba(217, 164, 65, 0.25);
+  background: rgba(217, 164, 65, 0.28);
 }
 
-/* Hide native cursor only on desktop mouse devices */
+/* Hover label */
+.custom-cursor-label {
+  color: #D9A441;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.custom-cursor-ring.cursor-label-visible .custom-cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Hide native cursor on desktop */
 @media (hover: hover) and (pointer: fine) {
   html.gheelagbe-custom-cursor,
   html.gheelagbe-custom-cursor body,
@@ -214,7 +288,6 @@
     cursor: none !important;
   }
 
-  /* Preserve text-selection and input cursor */
   html.gheelagbe-custom-cursor input,
   html.gheelagbe-custom-cursor textarea,
   html.gheelagbe-custom-cursor [contenteditable="true"] {

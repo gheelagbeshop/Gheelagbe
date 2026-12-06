@@ -4,97 +4,161 @@ import { useEffect, useRef } from "react";
 const CustomCursor = () => {
   const cursorRef = useRef(null);
   const ringRef = useRef(null);
+  const outerRef = useRef(null);
+  const labelRef = useRef(null);
 
   useEffect(() => {
-    const isDesktop = window.matchMedia(
+    const media = window.matchMedia(
       "(hover: hover) and (pointer: fine)"
     );
 
-    if (!isDesktop.matches) return;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    if (!media.matches || reducedMotion.matches) return;
 
     const cursor = cursorRef.current;
     const ring = ringRef.current;
+    const outer = outerRef.current;
+    const label = labelRef.current;
 
-    if (!cursor || !ring) return;
+    if (!cursor || !ring || !outer || !label) return;
 
-    document.documentElement.classList.add(
-      "gheelagbe-custom-cursor"
-    );
+    let mouseX = -100;
+    let mouseY = -100;
+
+    let ringX = mouseX;
+    let ringY = mouseY;
+
+    let outerX = mouseX;
+    let outerY = mouseY;
+
+    let animationFrame;
+
+    const setPosition = (element, x, y) => {
+      element.style.transform =
+        `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+    };
+
+    const animate = () => {
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+
+      outerX += (mouseX - outerX) * 0.09;
+      outerY += (mouseY - outerY) * 0.09;
+
+      setPosition(cursor, mouseX, mouseY);
+      setPosition(ring, ringX, ringY);
+      setPosition(outer, outerX, outerY);
+
+      animationFrame = requestAnimationFrame(animate);
+    };
 
     const handlePointerMove = (event) => {
       if (event.pointerType !== "mouse") return;
 
-      const { clientX, clientY } = event;
+      mouseX = event.clientX;
+      mouseY = event.clientY;
 
-      cursor.style.transform =
-        `translate3d(${clientX}px, ${clientY}px, 0) translate(-50%, -50%)`;
+      cursor.classList.add("cursor-visible");
+      ring.classList.add("cursor-visible");
+      outer.classList.add("cursor-visible");
 
-      ring.style.transform =
-        `translate3d(${clientX}px, ${clientY}px, 0) translate(-50%, -50%)`;
-    };
-
-    const handlePointerOver = (event) => {
       const target = event.target;
 
-      if (
-        target instanceof Element &&
-        target.closest(
-          'a, button, [role="button"], input, select, textarea, label'
-        )
-      ) {
+      if (!(target instanceof Element)) return;
+
+      const interactive = target.closest(
+        'a, button, [role="button"], input, select, textarea, [data-cursor="hover"]'
+      );
+
+      if (interactive) {
         ring.classList.add("cursor-hover");
+        outer.classList.add("cursor-hover");
+
+        const customText = interactive.getAttribute("data-cursor-text");
+
+        const text = customText ||
+          (interactive.matches("a") ? "VIEW" : "CLICK");
+
+        label.textContent = text;
+        ring.classList.add("cursor-label-visible");
       } else {
-        ring.classList.remove("cursor-hover");
+        ring.classList.remove("cursor-hover", "cursor-label-visible");
+        outer.classList.remove("cursor-hover");
+        label.textContent = "";
       }
     };
 
     const handlePointerDown = () => {
       ring.classList.add("cursor-click");
+      cursor.classList.add("cursor-click");
     };
 
     const handlePointerUp = () => {
       ring.classList.remove("cursor-click");
+      cursor.classList.remove("cursor-click");
     };
 
-    const handleWindowBlur = () => {
-      ring.style.opacity = "0";
-      cursor.style.opacity = "0";
+    const handlePointerLeave = () => {
+      cursor.classList.remove("cursor-visible");
+      ring.classList.remove("cursor-visible");
+      outer.classList.remove("cursor-visible");
     };
 
-    const handleWindowFocus = () => {
-      ring.style.opacity = "1";
-      cursor.style.opacity = "1";
+    const handlePointerEnter = () => {
+      cursor.classList.add("cursor-visible");
+      ring.classList.add("cursor-visible");
+      outer.classList.add("cursor-visible");
     };
+
+    document.documentElement.classList.add(
+      "gheelagbe-custom-cursor"
+    );
+
+    animationFrame = requestAnimationFrame(animate);
 
     window.addEventListener("pointermove", handlePointerMove);
-    document.addEventListener("pointerover", handlePointerOver);
     window.addEventListener("pointerdown", handlePointerDown);
     window.addEventListener("pointerup", handlePointerUp);
-    window.addEventListener("blur", handleWindowBlur);
-    window.addEventListener("focus", handleWindowFocus);
+    document.addEventListener("pointerleave", handlePointerLeave);
+    document.addEventListener("pointerenter", handlePointerEnter);
 
     return () => {
+      cancelAnimationFrame(animationFrame);
+
       document.documentElement.classList.remove(
         "gheelagbe-custom-cursor"
       );
 
       window.removeEventListener("pointermove", handlePointerMove);
-      document.removeEventListener("pointerover", handlePointerOver);
       window.removeEventListener("pointerdown", handlePointerDown);
       window.removeEventListener("pointerup", handlePointerUp);
-      window.removeEventListener("blur", handleWindowBlur);
-      window.removeEventListener("focus", handleWindowFocus);
+      document.removeEventListener("pointerleave", handlePointerLeave);
+      document.removeEventListener("pointerenter", handlePointerEnter);
     };
   }, []);
 
   return (
     <>
+      {/* Outer trailing glow */}
+      <div
+        ref={outerRef}
+        className="custom-cursor-outer"
+        aria-hidden="true"
+      />
+
+      {/* Main animated ring */}
       <div
         ref={ringRef}
         className="custom-cursor-ring"
         aria-hidden="true"
-      />
+      >
+        <span ref={labelRef} className="custom-cursor-label" />
+      </div>
 
+      {/* Center gold dot */}
       <div
         ref={cursorRef}
         className="custom-cursor-dot"
