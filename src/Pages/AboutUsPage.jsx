@@ -159,12 +159,13 @@ const AboutUsPage = () => {
             <div className="mt-9 flex flex-wrap items-center gap-6">
               <Link
                 to="/products"
+                data-cursor-text="SHOP"
                 className="group inline-flex items-center gap-5 border-b border-[#254d32] pb-3 text-sm font-bold text-[#254d32] transition-colors hover:text-[#9a7435]"
               >
                 {copy.explore}
                 <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
               </Link>
-              <a href="#our-story" className="text-xs font-semibold text-[#6d7569] transition-colors hover:text-[#254d32]">
+              <a href="#our-story" data-cursor-text="VIEW" className="text-xs font-semibold text-[#6d7569] transition-colors hover:text-[#254d32]">
                 {bn ? "আমাদের গল্প" : "Our story"} <span className="ml-1">↓</span>
               </a>
             </div>
@@ -247,6 +248,7 @@ const AboutUsPage = () => {
               <Link
                 to="/products"
                 key={product.title}
+                data-cursor-text="SHOP"
                 className={`group relative block overflow-hidden bg-[#dfe5da] ${index === 1 ? "md:mt-12" : ""}`}
               >
                 <div className="aspect-[4/5] overflow-hidden">
@@ -343,6 +345,7 @@ const AboutUsPage = () => {
             <p className="mt-6 max-w-lg text-sm leading-8 text-white/75 sm:text-base">{copy.ctaText}</p>
             <Link
               to="/products"
+              data-cursor-text="SHOP"
               className="group mt-9 inline-flex items-center gap-5 border-b border-[#e2c17d] pb-3 text-sm font-bold text-white transition-colors hover:text-[#e2c17d]"
             >
               {copy.ctaButton}

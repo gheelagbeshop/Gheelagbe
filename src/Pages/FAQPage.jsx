@@ -31,7 +31,11 @@ export default function FAQPage() {
         <section aria-label={t("faqPage.title")} className="space-y-3">
           {Array.isArray(questions) && questions.map(({ question, answer }) => (
             <details key={question} className="group rounded-2xl border border-[#E8E4D9] bg-white">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-5 p-5 font-semibold text-[#193B26] sm:px-6">
+              <summary
+                data-cursor="hover"
+                data-cursor-text="TOGGLE"
+                className="flex cursor-pointer list-none items-center justify-between gap-5 p-5 font-semibold text-[#193B26] sm:px-6"
+              >
                 <span>{question}</span>
                 <ChevronDown size={20} className="shrink-0 text-[#254D32] transition-transform group-open:rotate-180" aria-hidden="true" />
               </summary>
@@ -44,7 +48,7 @@ export default function FAQPage() {
 
         <div className="mt-10 flex flex-wrap items-center gap-3 rounded-2xl bg-[#E8F0E8] p-5 text-sm text-[#193B26] sm:mt-12 sm:p-6">
           <p>{t("faqPage.contactPrompt")}</p>
-          <Link to="/contact" className="inline-flex items-center gap-2 font-bold text-[#254D32] transition-colors hover:text-[#D9A441]">
+          <Link to="/contact" data-cursor-text="CONTACT" className="inline-flex items-center gap-2 font-bold text-[#254D32] transition-colors hover:text-[#D9A441]">
             {t("faqPage.contactLink")} <ArrowRight size={16} />
           </Link>
         </div>

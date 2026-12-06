@@ -19,6 +19,7 @@ const Header = () => {
 
           <a
             href="tel:+8801644945406"
+            data-cursor-text="CONTACT"
             className="hidden transition-colors hover:text-accent sm:block"
           >
             {t("header.announcement.needHelp")}

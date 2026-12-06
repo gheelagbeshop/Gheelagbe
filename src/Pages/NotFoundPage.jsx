@@ -83,6 +83,7 @@ const NotFoundPage = () => {
           {/* Back Home */}
           <Link
             to="/"
+            data-cursor-text="VIEW"
             className="group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-[#254D32] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#254D32]/15 transition-all duration-300 hover:-translate-y-1 hover:bg-[#193B26] hover:shadow-xl sm:w-auto"
           >
             <Home size={18} />
@@ -98,6 +99,7 @@ const NotFoundPage = () => {
           {/* Shop */}
           <Link
             to="/products"
+            data-cursor-text="SHOP"
             className="group inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border border-[#D9DFD5] bg-white/70 px-7 py-3.5 text-sm font-bold text-[#254D32] transition-all duration-300 hover:-translate-y-1 hover:border-[#254D32] hover:bg-[#E8F0E8] sm:w-auto"
           >
             <ShoppingBag size={18} />

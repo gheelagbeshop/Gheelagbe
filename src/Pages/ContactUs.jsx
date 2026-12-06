@@ -105,6 +105,7 @@ export default function ContactUs() {
             <div className="mt-9 flex flex-wrap gap-4">
               <a
                 href="#contact-form"
+                data-cursor-text="CONTACT"
                 className="inline-flex items-center gap-3 rounded-full bg-[#254D32] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#193B26]"
               >
                 {t("contact.hero.sendMessage")}
@@ -115,6 +116,7 @@ export default function ContactUs() {
                 href="https://wa.me/8801644945406"
                 target="_blank"
                 rel="noreferrer"
+                data-cursor-text="CHAT"
                 className="inline-flex items-center gap-3 rounded-full border border-[#254D32]/20 bg-white px-7 py-4 text-sm font-bold text-[#254D32] transition hover:bg-[#E8F0E8]"
               >
                 <MessageCircle size={18} />
@@ -187,6 +189,7 @@ export default function ContactUs() {
                   {item.href ? (
                     <a
                       href={item.href}
+                      data-cursor-text="CONTACT"
                       className="mt-2 inline-flex items-center gap-2 font-semibold text-[#254D32] hover:underline"
                     >
                       {item.value}
@@ -297,6 +300,7 @@ export default function ContactUs() {
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
+                    data-cursor-text="TYPE"
                     placeholder={t("contact.form.namePlaceholder")}
                     required
                     className="w-full rounded-xl border border-[#E8E4D9] bg-[#FFF9EE]/50 px-4 py-3.5 text-sm outline-none transition placeholder:text-[#9B9E96] focus:border-[#254D32] focus:ring-4 focus:ring-[#254D32]/10"
@@ -312,6 +316,7 @@ export default function ContactUs() {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
+                    data-cursor-text="TYPE"
                     placeholder={t("contact.form.emailPlaceholder")}
                     className="w-full rounded-xl border border-[#E8E4D9] bg-[#FFF9EE]/50 px-4 py-3.5 text-sm outline-none transition placeholder:text-[#9B9E96] focus:border-[#254D32] focus:ring-4 focus:ring-[#254D32]/10"
                   />
@@ -328,6 +333,7 @@ export default function ContactUs() {
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
+                    data-cursor-text="TYPE"
                     placeholder={t("contact.form.phonePlaceholder")}
                     required
                     className="w-full rounded-xl border border-[#E8E4D9] bg-[#FFF9EE]/50 px-4 py-3.5 text-sm outline-none transition placeholder:text-[#9B9E96] focus:border-[#254D32] focus:ring-4 focus:ring-[#254D32]/10"
@@ -342,6 +348,7 @@ export default function ContactUs() {
                     name="subject"
                     value={formData.subject}
                     onChange={handleChange}
+                    data-cursor-text="SELECT"
                     required
                     className="w-full rounded-xl border border-[#E8E4D9] bg-[#FFF9EE]/50 px-4 py-3.5 text-sm outline-none transition focus:border-[#254D32] focus:ring-4 focus:ring-[#254D32]/10"
                   >
@@ -373,6 +380,7 @@ export default function ContactUs() {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
+                  data-cursor-text="TYPE"
                   placeholder={t("contact.form.messagePlaceholder")}
                   rows={5}
                   required
@@ -382,6 +390,7 @@ export default function ContactUs() {
 
               <button
                 type="submit"
+                data-cursor-text="SUBMIT"
                 className="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#254D32] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#193B26] sm:w-auto"
               >
                 {t("contact.form.submitButton")}
@@ -417,6 +426,7 @@ export default function ContactUs() {
               href="https://wa.me/8801644945406"
               target="_blank"
               rel="noreferrer"
+              data-cursor-text="CHAT"
               className="mt-8 inline-flex items-center gap-2 font-bold text-[#254D32] transition hover:gap-4"
             >
               {t("contact.faq.askDirectly")}
@@ -433,6 +443,7 @@ export default function ContactUs() {
                 >
                   <button
                     type="button"
+                    data-cursor-text="TOGGLE"
                     onClick={() =>
                       setOpenFaq(openFaq === index ? -1 : index)
                     }

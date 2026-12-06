@@ -20,7 +20,7 @@ const MaintenancePage = () => {
 
       {/* Header */}
       <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-7 sm:px-10 lg:px-14">
-        <a href="/" className="flex items-center gap-3">
+        <a href="/" data-cursor-text="VIEW" className="flex items-center gap-3">
           <img
             src="/gheelagbeicon.png"
             alt="GheeLagbe"
@@ -76,6 +76,7 @@ const MaintenancePage = () => {
 
             <a
               href="mailto:hello@gheelagbe.com"
+              data-cursor-text="CONTACT"
               className="inline-flex items-center gap-3 rounded-full bg-[#D9A441] px-6 py-3.5 text-sm font-semibold text-[#193B26] transition hover:-translate-y-1 hover:bg-[#E8BD69]"
             >
               Get in touch
@@ -84,6 +85,7 @@ const MaintenancePage = () => {
 
             <a
               href="tel:+8801644945406"
+              data-cursor-text="CONTACT"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-medium text-white/80 transition hover:border-[#D9A441] hover:text-[#D9A441]"
             >
               <Phone size={15} />
