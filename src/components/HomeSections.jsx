@@ -58,7 +58,7 @@ export function HomeCategories() {
               {bn ? "আপনার রান্নাঘরের প্রয়োজনীয় সবকিছু" : "A collection for your kitchen"}
             </h2>
           </div>
-          <Link to="/products" className="group inline-flex w-fit items-center gap-3 border-b border-[#254d32] pb-2 text-sm font-bold text-[#254d32]">
+          <Link to="/products" data-cursor-text="SHOP" className="group inline-flex w-fit items-center gap-3 border-b border-[#254d32] pb-2 text-sm font-bold text-[#254d32]">
             {bn ? "সব পণ্য দেখুন" : "View all products"}
             <ArrowUpRight size={17} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
           </Link>
@@ -73,6 +73,7 @@ export function HomeCategories() {
               <Link
                 to="/products"
                 key={item.id}
+                data-cursor-text="SHOP"
                 className={`group relative block overflow-hidden bg-[#e4e6dc] ${index % 2 === 1 ? "lg:mt-10" : ""}`}
               >
                 <div className="aspect-[.78] overflow-hidden sm:aspect-[.82]">
@@ -104,7 +105,7 @@ function HomeProductCard({ product, language, bn, onAdd }) {
 
   return (
     <article className="group min-w-0">
-      <Link to={`/product/${product.slug}`} className="relative block overflow-hidden bg-[#f0eee5]">
+      <Link to={`/product/${product.slug}`} data-cursor-text="VIEW" className="relative block overflow-hidden bg-[#f0eee5]">
         <div className="aspect-[.92] overflow-hidden sm:aspect-[1.02]">
           <img src={product.image} alt={name} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.055]" />
         </div>
@@ -122,7 +123,7 @@ function HomeProductCard({ product, language, bn, onAdd }) {
 
       <div className="pt-4">
         <p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#a17b3c]">{category}</p>
-        <Link to={`/product/${product.slug}`}>
+        <Link to={`/product/${product.slug}`} data-cursor-text="VIEW">
           <h3 className="mt-2 line-clamp-2 min-h-12 text-sm font-bold leading-6 text-[#242820] transition-colors hover:text-[#54714b] sm:text-base">
             {name}
           </h3>
@@ -137,6 +138,7 @@ function HomeProductCard({ product, language, bn, onAdd }) {
             type="button"
             disabled={!product.inStock}
             onClick={() => onAdd(product)}
+            data-cursor-text="ADD"
             aria-label={bn ? "কার্টে যোগ করুন" : "Add to cart"}
             className="flex h-9 w-9 items-center justify-center bg-[#254d32] text-white transition hover:bg-[#193b26] disabled:cursor-not-allowed disabled:opacity-40"
           >
@@ -173,7 +175,7 @@ export function HomeFeaturedProducts() {
             <h2 className="font-heading text-3xl tracking-[-.035em] sm:text-5xl">{bn ? "আপনার পছন্দের পণ্য" : "Selected for you"}</h2>
             <p className="mt-4 max-w-lg text-sm leading-7 text-[#72786d]">{bn ? "ঘি লাগবে-র সংগ্রহ থেকে কিছু জনপ্রিয় পণ্য ঘুরে দেখুন।" : "Take a look at a few favourites from the GheeLagbe collection."}</p>
           </div>
-          <Link to="/products" className="group inline-flex w-fit items-center gap-3 border-b border-[#254d32] pb-2 text-sm font-bold text-[#254d32]">
+          <Link to="/products" data-cursor-text="SHOP" className="group inline-flex w-fit items-center gap-3 border-b border-[#254d32] pb-2 text-sm font-bold text-[#254d32]">
             {bn ? "সম্পূর্ণ সংগ্রহ" : "Shop the collection"}
             <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
           </Link>
@@ -193,7 +195,7 @@ export function HomeFeaturedProducts() {
       {notice && (
         <div role="status" className="fixed bottom-5 left-1/2 z-[100] -translate-x-1/2 bg-[#193b26] px-5 py-3 text-sm font-semibold text-white shadow-xl">
           <span className="mr-2 text-[#d9a441]">✓</span>{notice}
-          <Link to="/cart" className="ml-4 text-[#f5e7c5] underline underline-offset-4">{bn ? "কার্ট দেখুন" : "View cart"}</Link>
+          <Link to="/cart" data-cursor-text="CART" className="ml-4 text-[#f5e7c5] underline underline-offset-4">{bn ? "কার্ট দেখুন" : "View cart"}</Link>
         </div>
       )}
     </section>
@@ -218,7 +220,7 @@ export function HomeBrandPromise() {
           <p className="mb-5 text-[10px] font-bold uppercase tracking-[.28em] text-[#d9b66e]">{bn ? "ঘি লাগবে কেন?" : "THE GHEELAGBE WAY"}</p>
           <h2 className="font-heading text-3xl leading-tight tracking-[-.03em] sm:text-5xl">{bn ? "ভালো কেনাকাটা হওয়া উচিত সহজ ও স্বচ্ছ।" : "A better everyday shopping experience, made simple."}</h2>
           <p className="mt-6 max-w-md text-sm leading-8 text-white/60">{bn ? "পণ্য খোঁজা থেকে অর্ডার নিশ্চিত করা পর্যন্ত প্রতিটি ধাপ সহজ রাখার চেষ্টা করি।" : "From discovering products to confirming your order, we keep the experience clear and straightforward."}</p>
-          <Link to="/about" className="mt-8 inline-flex items-center gap-3 border-b border-[#d9b66e] pb-2 text-sm font-bold text-white transition-colors hover:text-[#e5c987]">
+          <Link to="/about" data-cursor-text="VIEW" className="mt-8 inline-flex items-center gap-3 border-b border-[#d9b66e] pb-2 text-sm font-bold text-white transition-colors hover:text-[#e5c987]">
             {bn ? "আমাদের সম্পর্কে জানুন" : "Get to know us"} <ArrowUpRight size={17} />
           </Link>
         </div>
@@ -253,7 +255,7 @@ export function HomeEditorialBanner() {
           <p className="mb-6 text-[10px] font-bold uppercase tracking-[.28em] text-[#e2c17d]">{bn ? "প্রতিদিনের রান্নার জন্য" : "A LITTLE GOODNESS, EVERY DAY"}</p>
           <h2 className="font-heading text-4xl leading-[1.12] tracking-[-.035em] sm:text-6xl">{bn ? "ঘরের রান্নায় ফিরুক চেনা স্বাদ।" : "Bring familiar flavours back to the table."}</h2>
           <p className="mt-6 max-w-lg text-sm leading-8 text-white/75 sm:text-base">{bn ? "আপনার পছন্দের ঘি, তেল, মধু ও মসলা খুঁজে নিন ঘি লাগবে-তে।" : "Discover ghee, oils, honey and spices for the meals that feel like home."}</p>
-          <Link to="/products" className="group mt-9 inline-flex items-center gap-4 border-b border-[#e2c17d] pb-3 text-sm font-bold text-white hover:text-[#e2c17d]">
+          <Link to="/products" data-cursor-text="SHOP" className="group mt-9 inline-flex items-center gap-4 border-b border-[#e2c17d] pb-3 text-sm font-bold text-white hover:text-[#e2c17d]">
             {bn ? "এখনই ঘুরে দেখুন" : "Explore the collection"}
             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
           </Link>

@@ -52,6 +52,7 @@ const Footer = () => {
 
             <Link
               to="/products"
+              data-cursor-text="SHOP"
               className="mt-8 inline-flex items-center gap-3 border-b border-[#D9A441] pb-2 text-sm font-semibold text-white transition hover:text-[#D9A441]"
             >
               Explore Our Products
@@ -66,7 +67,7 @@ const Footer = () => {
 
           {/* Brand Information */}
           <div>
-            <Link to="/" className="inline-block">
+            <Link to="/" data-cursor-text="VIEW" className="inline-block">
               <span className="font-heading text-3xl font-bold tracking-tight">
                 Ghee<span className="text-[#D9A441]">Lagbe</span>
                 <span className="text-[#D9A441]">.</span>
@@ -86,6 +87,7 @@ const Footer = () => {
               <a
                 href="#"
                 aria-label="Facebook"
+                data-cursor-text="SOCIAL"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-[#D9A441] hover:bg-[#D9A441] hover:text-[#193B26]"
               >
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
@@ -96,6 +98,7 @@ const Footer = () => {
               <a
                 href="#"
                 aria-label="YouTube"
+                data-cursor-text="SOCIAL"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-[#D9A441] hover:bg-[#D9A441] hover:text-[#193B26]"
               >
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
@@ -106,6 +109,7 @@ const Footer = () => {
               <a
                 href="#"
                 aria-label="Instagram"
+                data-cursor-text="SOCIAL"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-[#D9A441] hover:bg-[#D9A441] hover:text-[#193B26]"
               >
                 <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -118,6 +122,7 @@ const Footer = () => {
               <a
                 href="#"
                 aria-label="Pinterest"
+                data-cursor-text="SOCIAL"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white/70 transition hover:border-[#D9A441] hover:bg-[#D9A441] hover:text-[#193B26]"
               >
                 <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
@@ -136,27 +141,27 @@ const Footer = () => {
 
             <ul className="flex flex-col gap-4 text-sm text-white/60">
               <li>
-                <Link to="/" className="transition hover:translate-x-1 hover:text-white">
+                <Link to="/" data-cursor-text="VIEW" className="transition hover:translate-x-1 hover:text-white">
                   {t("footer.links.home")}
                 </Link>
               </li>
               <li>
-                <Link to="/products" className="transition hover:translate-x-1 hover:text-white">
+                <Link to="/products" data-cursor-text="SHOP" className="transition hover:translate-x-1 hover:text-white">
                   {t("footer.links.products")}
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="transition hover:translate-x-1 hover:text-white">
+                <Link to="/about" data-cursor-text="VIEW" className="transition hover:translate-x-1 hover:text-white">
                   {t("footer.links.aboutUs")}
                 </Link>
               </li>
               <li>
-                <Link to="/products" className="transition hover:translate-x-1 hover:text-white">
+                <Link to="/products" data-cursor-text="SHOP" className="transition hover:translate-x-1 hover:text-white">
                   {t("footer.links.blog")}
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="transition hover:translate-x-1 hover:text-white">
+                <Link to="/contact" data-cursor-text="CONTACT" className="transition hover:translate-x-1 hover:text-white">
                   {t("footer.links.contact")}
                 </Link>
               </li>
@@ -171,27 +176,27 @@ const Footer = () => {
 
             <ul className="flex flex-col gap-4 text-sm text-white/60">
               <li>
-                <Link to="/contact" className="transition hover:translate-x-1 hover:text-white">
+                <Link to="/contact" data-cursor-text="CONTACT" className="transition hover:translate-x-1 hover:text-white">
                   {t("footer.links.trackOrder")}
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="transition hover:translate-x-1 hover:text-white">
+                <Link to="/contact" data-cursor-text="CONTACT" className="transition hover:translate-x-1 hover:text-white">
                   {t("footer.links.shippingInfo")}
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="transition hover:translate-x-1 hover:text-white">
+                <Link to="/contact" data-cursor-text="CONTACT" className="transition hover:translate-x-1 hover:text-white">
                   {t("footer.links.returnsRefunds")}
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="transition hover:translate-x-1 hover:text-white">
+                <Link to="/contact" data-cursor-text="CONTACT" className="transition hover:translate-x-1 hover:text-white">
                   {t("footer.links.faqs")}
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="transition hover:translate-x-1 hover:text-white">
+                <Link to="/contact" data-cursor-text="CONTACT" className="transition hover:translate-x-1 hover:text-white">
                   {t("footer.links.support")}
                 </Link>
               </li>
@@ -210,6 +215,7 @@ const Footer = () => {
 
               <a
                 href="mailto:hello@gheelagbe.com"
+                data-cursor-text="CONTACT"
                 className="block transition hover:text-[#D9A441]"
               >
                 hello@gheelagbe.com
@@ -217,6 +223,7 @@ const Footer = () => {
 
               <a
                 href="tel:+8801644945406"
+                data-cursor-text="CONTACT"
                 className="block transition hover:text-[#D9A441]"
               >
                 +880 1644-945406
@@ -251,6 +258,7 @@ const Footer = () => {
                     href={developer.portfolio}
                     target="_blank"
                     rel="noopener noreferrer"
+                    data-cursor-text="VIEW"
                     className="font-semibold text-[#D9A441] transition hover:text-white"
                   >
                     {developer.name}
@@ -268,6 +276,7 @@ const Footer = () => {
           {/* Back to Top */}
           <button
             type="button"
+            data-cursor-text="TOP"
             onClick={() =>
               window.scrollTo({
                 top: 0,

@@ -49,7 +49,7 @@ function ProductCard({
   return (
     <article className="group relative overflow-hidden rounded-2xl border border-[#E8E4D9] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl">
       <div className="relative aspect-[4/3] overflow-hidden bg-[#F5F1E7]">
-        <Link to={`/product/${product.slug}`}>
+        <Link to={`/product/${product.slug}`} data-cursor-text="VIEW">
           <img
             src={product.image}
             alt={productName}
@@ -77,6 +77,7 @@ function ProductCard({
         <button
           type="button"
           onClick={() => toggleWishlist(product.id)}
+          data-cursor-text="WISHLIST"
           aria-label={
             isWishlisted
               ? t("products.card.removeFromWishlist")
@@ -93,6 +94,7 @@ function ProductCard({
 
         <Link
           to={`/product/${product.slug}`}
+          data-cursor-text="VIEW"
           className="absolute bottom-3 right-3 hidden h-10 w-10 items-center justify-center rounded-full bg-white text-[#254D32] shadow-sm transition hover:bg-[#254D32] hover:text-white sm:flex"
           aria-label={t("products.card.viewProduct")}
         >
@@ -115,7 +117,7 @@ function ProductCard({
           </div>
         </div>
 
-        <Link to={`/product/${product.slug}`}>
+        <Link to={`/product/${product.slug}`} data-cursor-text="VIEW">
           <h3 className="line-clamp-2 min-h-12 text-sm font-bold leading-6 text-[#242820] transition hover:text-[#254D32] sm:text-base">
             {productName}
           </h3>
@@ -141,6 +143,7 @@ function ProductCard({
           type="button"
           disabled={!product.inStock}
           onClick={() => onAddToCart(product)}
+          data-cursor-text="ADD"
           className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#254D32] px-4 py-3 text-xs font-bold text-white transition hover:bg-[#193B26] disabled:cursor-not-allowed disabled:bg-gray-400 sm:text-sm"
         >
           <ShoppingBag size={16} />
@@ -187,6 +190,7 @@ function FilterContent({
                 key={category.id}
                 type="button"
                 onClick={() => setSelectedCategory(category.id)}
+                data-cursor-text="FILTER"
                 className={`flex w-full items-center justify-between text-left text-sm transition ${
                   selectedCategory === category.id
                     ? "font-bold text-[#254D32]"
@@ -235,6 +239,7 @@ function FilterContent({
           max={MAX_PRICE}
           step="10"
           value={minPrice}
+          data-cursor-text="FILTER"
           onChange={(e) =>
             setMinPrice(Math.min(Number(e.target.value), maxPrice))
           }
@@ -250,6 +255,7 @@ function FilterContent({
           max={MAX_PRICE}
           step="10"
           value={maxPrice}
+          data-cursor-text="FILTER"
           onChange={(e) =>
             setMaxPrice(Math.max(Number(e.target.value), minPrice))
           }
@@ -269,6 +275,7 @@ function FilterContent({
             key={value}
             type="button"
             onClick={() => setRating(rating === value ? 0 : value)}
+            data-cursor-text="FILTER"
             className={`mb-3 flex w-full items-center gap-2 text-sm ${
               rating === value ? "font-bold text-[#254D32]" : "text-[#6F746B]"
             }`}
@@ -291,11 +298,16 @@ function FilterContent({
 
       <div className="h-px bg-[#E8E4D9]" />
 
-      <label className="flex cursor-pointer items-center justify-between text-sm">
+      <label
+        data-cursor="hover"
+        data-cursor-text="FILTER"
+        className="flex cursor-pointer items-center justify-between text-sm"
+      >
         <span className="font-semibold">{t("products.inStockOnly")}</span>
         <input
           type="checkbox"
           checked={inStockOnly}
+          data-cursor-text="FILTER"
           onChange={(e) => setInStockOnly(e.target.checked)}
           className="h-4 w-4 accent-[#254D32]"
         />
@@ -304,6 +316,7 @@ function FilterContent({
       <button
         type="button"
         onClick={clearFilters}
+        data-cursor-text="RESET"
         className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#E8E4D9] py-3 text-sm font-bold text-[#254D32] transition hover:bg-[#E8F0E8]"
       >
         <RotateCcw size={15} />
@@ -509,6 +522,7 @@ export default function Products() {
               {categories.slice(1).map((category) => (
                 <button
                   key={category.id}
+                  data-cursor-text="FILTER"
                   onClick={() => {
                     setSelectedCategory(category.id);
                     document.getElementById("shop-products")?.scrollIntoView({
@@ -563,6 +577,7 @@ export default function Products() {
               {heroProducts[0] && (
                 <Link
                   to={`/product/${heroProducts[0].slug}`}
+                  data-cursor-text="VIEW"
                   className="group relative col-span-2 overflow-hidden rounded-[28px] bg-white shadow-xl shadow-[#254D32]/10 transition duration-500 hover:-translate-y-1 sm:col-span-1 sm:row-span-2"
                 >
                   <div className="aspect-[4/5] overflow-hidden sm:aspect-[3/5]">
@@ -593,6 +608,7 @@ export default function Products() {
               {heroProducts[1] && (
                 <Link
                   to={`/product/${heroProducts[1].slug}`}
+                  data-cursor-text="VIEW"
                   className="group relative overflow-hidden rounded-[24px] bg-white shadow-lg shadow-[#254D32]/10 transition duration-500 hover:-translate-y-1"
                 >
                   <div className="aspect-[4/3] overflow-hidden">
@@ -618,6 +634,7 @@ export default function Products() {
               {heroProducts[2] && (
                 <Link
                   to={`/product/${heroProducts[2].slug}`}
+                  data-cursor-text="VIEW"
                   className="group relative overflow-hidden rounded-[24px] bg-white shadow-lg shadow-[#254D32]/10 transition duration-500 hover:-translate-y-1"
                 >
                   <div className="aspect-[4/3] overflow-hidden">
@@ -694,6 +711,7 @@ export default function Products() {
             <input
               type="search"
               value={search}
+              data-cursor-text="SEARCH"
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t("products.searchPlaceholder")}
               className="w-full rounded-xl border border-[#E8E4D9] bg-white py-4 pl-12 pr-4 text-sm outline-none transition placeholder:text-[#A5A69F] focus:border-[#254D32] focus:ring-4 focus:ring-[#254D32]/10"
@@ -701,6 +719,7 @@ export default function Products() {
             {search && (
               <button
                 onClick={() => setSearch("")}
+                data-cursor-text="CLOSE"
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-[#8A8D84]"
                 aria-label={t("products.clearSearch")}
               >
@@ -712,6 +731,7 @@ export default function Products() {
           <div className="flex gap-3">
             <button
               onClick={() => setShowFilters(true)}
+              data-cursor-text="FILTER"
               className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#E8E4D9] bg-white px-5 py-4 text-sm font-bold text-[#254D32] lg:hidden"
             >
               <SlidersHorizontal size={17} />
@@ -725,6 +745,7 @@ export default function Products() {
               />
               <select
                 value={sortBy}
+                data-cursor-text="SORT"
                 onChange={(e) => setSortBy(e.target.value)}
                 className="w-full appearance-none rounded-xl border border-[#E8E4D9] bg-white py-4 pl-11 pr-10 text-sm font-semibold outline-none focus:border-[#254D32] sm:min-w-52"
               >
@@ -751,6 +772,7 @@ export default function Products() {
             <button
               key={category.id}
               onClick={() => setSelectedCategory(category.id)}
+              data-cursor-text="FILTER"
               className={`shrink-0 rounded-full px-5 py-3 text-xs font-bold transition sm:text-sm ${
                 selectedCategory === category.id
                   ? "bg-[#254D32] text-white shadow-md"
@@ -804,6 +826,7 @@ export default function Products() {
                 </p>
                 <button
                   onClick={clearFilters}
+                  data-cursor-text="RESET"
                   className="mt-6 rounded-full bg-[#254D32] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#193B26]"
                 >
                   {t("products.empty.clearButton")}
@@ -820,6 +843,7 @@ export default function Products() {
           <button
             type="button"
             aria-label="Close filters"
+            data-cursor-text="CLOSE"
             onClick={() => setShowFilters(false)}
             className="absolute inset-0 bg-black/50"
           />
@@ -831,6 +855,7 @@ export default function Products() {
               </h2>
               <button
                 onClick={() => setShowFilters(false)}
+                data-cursor-text="CLOSE"
                 className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#254D32]"
                 aria-label="Close filters"
               >
@@ -842,6 +867,7 @@ export default function Products() {
 
             <button
               onClick={() => setShowFilters(false)}
+              data-cursor-text="APPLY"
               className="mt-6 w-full rounded-xl bg-[#254D32] py-4 text-sm font-bold text-white"
             >
               {t("products.showProductsBtn", {
@@ -859,6 +885,7 @@ export default function Products() {
           <span className="flex-1">{cartMessage}</span>
           <button
             onClick={() => navigate("/cart")}
+            data-cursor-text="CART"
             className="shrink-0 font-bold text-[#F5E7C5] underline underline-offset-4"
           >
             {t("products.viewCart")}

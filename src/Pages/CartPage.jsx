@@ -88,7 +88,7 @@ const CartPage = () => {
       <section className="border-b border-[#E8E4D9] bg-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="mb-3 flex items-center gap-2 text-sm text-[#6F746B]">
-            <Link to="/" className="transition hover:text-[#254D32]">
+            <Link to="/" data-cursor-text="VIEW" className="transition hover:text-[#254D32]">
               {t("cart.hero.home")}
             </Link>
             <span>/</span>
@@ -125,6 +125,7 @@ const CartPage = () => {
 
             <Link
               to="/products"
+              data-cursor-text="SHOP"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#254D32] px-7 py-3.5 font-semibold text-white transition hover:bg-[#193B26]"
             >
               {t("cart.empty.button")}
@@ -147,6 +148,7 @@ const CartPage = () => {
 
               <Link
                 to="/products"
+                data-cursor-text="SHOP"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#254D32] hover:underline"
               >
                 <ArrowLeft size={17} />
@@ -172,6 +174,7 @@ const CartPage = () => {
                       <div className="flex gap-4 sm:gap-6">
                         <Link
                           to={`/product/${item.slug}`}
+                          data-cursor-text="VIEW"
                           className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#F5F1E8] sm:h-32 sm:w-32"
                         >
                           <img
@@ -187,6 +190,7 @@ const CartPage = () => {
                               <div className="min-w-0">
                                 <Link
                                   to={`/product/${item.slug}`}
+                                  data-cursor-text="VIEW"
                                   className="line-clamp-2 font-semibold text-[#193B26] transition hover:text-[#D9A441] sm:text-lg"
                                 >
                                   {itemName}
@@ -201,6 +205,7 @@ const CartPage = () => {
 
                               <button
                                 onClick={() => handleRemove(item.id)}
+                                data-cursor-text="REMOVE"
                                 aria-label={t("cart.removeAria", {
                                   name: itemName,
                                 })}
@@ -225,6 +230,7 @@ const CartPage = () => {
                                   )
                                 }
                                 disabled={Number(item.quantity) <= 1}
+                                data-cursor-text="MINUS"
                                 className="p-2.5 text-[#254D32] transition hover:bg-[#E8F0E8] disabled:opacity-40"
                                 aria-label={t("cart.decreaseAria")}
                               >
@@ -242,6 +248,7 @@ const CartPage = () => {
                                     Number(item.quantity) + 1
                                   )
                                 }
+                                data-cursor-text="PLUS"
                                 className="p-2.5 text-[#254D32] transition hover:bg-[#E8F0E8]"
                                 aria-label={t("cart.increaseAria")}
                               >
@@ -314,6 +321,7 @@ const CartPage = () => {
 
                 <button
                   onClick={handleCheckout}
+                  data-cursor-text="CHECKOUT"
                   className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-[#254D32] px-5 py-4 font-bold text-white transition hover:bg-[#193B26]"
                 >
                   {t("cart.summary.checkoutButton")}

@@ -141,6 +141,7 @@ const Navbar = () => {
           <Link
             to="/"
             onClick={closeMenu}
+            data-cursor-text="VIEW"
             className="group shrink-0"
           >
             <span className="font-heading text-2xl text-primary sm:text-3xl">
@@ -158,6 +159,7 @@ const Navbar = () => {
 
             <NavLink
               to="/"
+              data-cursor-text="VIEW"
               className={({ isActive }) =>
                 `relative flex h-full items-center text-sm font-semibold transition-colors ${
                   isActive
@@ -179,6 +181,7 @@ const Navbar = () => {
                 onClick={() => setIsMegaOpen((prev) => !prev)}
                 onFocus={() => setIsMegaOpen(true)}
                 aria-expanded={isMegaOpen}
+                data-cursor-text="MENU"
                 className={`flex h-full items-center gap-2 text-sm font-semibold transition-colors ${
                   isMegaOpen ||
                   location.pathname.startsWith("/products") ||
@@ -199,6 +202,7 @@ const Navbar = () => {
 
             <NavLink
               to="/about"
+              data-cursor-text="VIEW"
               className={({ isActive }) =>
                 `text-sm font-semibold transition-colors ${
                   isActive
@@ -212,6 +216,7 @@ const Navbar = () => {
 
             <NavLink
               to="/contact"
+              data-cursor-text="CONTACT"
               className={({ isActive }) =>
                 `text-sm font-semibold transition-colors ${
                   isActive
@@ -230,6 +235,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={toggleLanguage}
+              data-cursor-text="LANG"
               className="flex items-center gap-1.5 rounded-full border border-primary/20 px-3 py-2 text-xs font-bold text-primary transition hover:bg-primary hover:text-white"
             >
               <Globe size={14} />
@@ -239,6 +245,7 @@ const Navbar = () => {
             <Link
               to="/products"
               aria-label={t("header.searchAria")}
+              data-cursor-text="SEARCH"
               className="flex h-10 w-10 items-center justify-center rounded-full text-text transition hover:bg-[#e8f0e8] hover:text-primary"
             >
               <Search size={19} strokeWidth={1.8} />
@@ -247,6 +254,7 @@ const Navbar = () => {
             <Link
               to="/cart"
               aria-label={t("header.cartAria", { count: cartCount })}
+              data-cursor-text="CART"
               className="group relative flex items-center gap-2 rounded-full px-3 py-2 transition hover:bg-[#e8f0e8]"
             >
               <ShoppingBag
@@ -271,6 +279,7 @@ const Navbar = () => {
             <Link
               to="/cart"
               aria-label={t("header.cartAria", { count: cartCount })}
+              data-cursor-text="CART"
               className="relative flex h-10 w-10 items-center justify-center text-primary"
             >
               <ShoppingBag size={21} />
@@ -286,6 +295,7 @@ const Navbar = () => {
               type="button"
               onClick={openMobileMenu}
               aria-label={t("header.menuOpen")}
+              data-cursor-text="MENU"
               className="flex h-10 w-10 items-center justify-center text-primary transition hover:bg-[#e8f0e8]"
             >
               <Menu size={25} />
@@ -319,6 +329,7 @@ const Navbar = () => {
                 <Link
                   to="/products"
                   onClick={closeMenu}
+                  data-cursor-text="SHOP"
                   className="group flex items-center gap-2 text-xs font-bold text-primary hover:text-accent"
                 >
                   {bn ? "সব পণ্য দেখুন" : "View all products"}
@@ -332,6 +343,7 @@ const Navbar = () => {
                     key={item.id}
                     to="/products"
                     onClick={closeMenu}
+                    data-cursor-text="SHOP"
                     className="group min-w-0"
                   >
                     <div className="relative aspect-[1.2] overflow-hidden bg-[#e8eee5]">
@@ -381,6 +393,7 @@ const Navbar = () => {
                 <Link
                   to="/about"
                   onClick={closeMenu}
+                  data-cursor-text="VIEW"
                   className="mt-6 inline-flex items-center gap-3 border-b border-[#d9a441] pb-2 text-xs font-bold text-white transition hover:text-[#e2c17d]"
                 >
                   {bn ? "আমাদের গল্প" : "Discover our story"}
@@ -395,6 +408,8 @@ const Navbar = () => {
       {/* MOBILE BACKDROP */}
       <div
         onClick={closeMenu}
+        data-cursor="hover"
+        data-cursor-text="CLOSE"
         className={`fixed inset-0 z-[80] bg-[#102116]/55 backdrop-blur-[3px] transition-opacity duration-300 lg:hidden ${
           isMenuOpen
             ? "visible opacity-100"
@@ -411,7 +426,7 @@ const Navbar = () => {
       >
         {/* Drawer Header */}
         <div className="flex h-[78px] shrink-0 items-center justify-between border-b border-[#e8e4d9] px-6">
-          <Link to="/" onClick={closeMenu}>
+          <Link to="/" onClick={closeMenu} data-cursor-text="VIEW">
             <span className="font-heading text-2xl text-primary">
               Ghee<span className="text-accent">Lagbe</span>?
             </span>
@@ -424,6 +439,7 @@ const Navbar = () => {
             type="button"
             onClick={closeMenu}
             aria-label={t("header.menuClose")}
+            data-cursor-text="CLOSE"
             className="flex h-10 w-10 items-center justify-center border border-[#e8e4d9] text-primary transition hover:bg-primary hover:text-white"
           >
             <X size={21} />
@@ -440,6 +456,7 @@ const Navbar = () => {
             <NavLink
               to="/"
               onClick={closeMenu}
+              data-cursor-text="VIEW"
               className={({ isActive }) =>
                 `flex items-center justify-between border-b border-[#e8e4d9] py-4 font-heading text-2xl ${
                   isActive ? "text-primary" : "text-[#343b32]"
@@ -458,6 +475,7 @@ const Navbar = () => {
                   setIsMobileCategoriesOpen((prev) => !prev)
                 }
                 aria-expanded={isMobileCategoriesOpen}
+                data-cursor-text="MENU"
                 className="flex w-full items-center justify-between py-4 font-heading text-2xl text-[#343b32]"
               >
                 {t("header.nav.products")}
@@ -481,6 +499,7 @@ const Navbar = () => {
                   <Link
                     to="/products"
                     onClick={closeMenu}
+                    data-cursor-text="SHOP"
                     className="mb-3 block text-xs font-bold text-primary"
                   >
                     {bn ? "সব পণ্য দেখুন →" : "View all products →"}
@@ -492,6 +511,7 @@ const Navbar = () => {
                         key={item.id}
                         to="/products"
                         onClick={closeMenu}
+                        data-cursor-text="SHOP"
                         className="group flex items-center gap-3 bg-[#f0f1e9] p-2"
                       >
                         <img
@@ -517,6 +537,7 @@ const Navbar = () => {
                   key={item.key}
                   to={item.href}
                   onClick={closeMenu}
+                  data-cursor-text={item.key === "contact" ? "CONTACT" : "VIEW"}
                   className={({ isActive }) =>
                     `flex items-center justify-between border-b border-[#e8e4d9] py-4 font-heading text-2xl ${
                       isActive ? "text-primary" : "text-[#343b32]"
@@ -543,6 +564,7 @@ const Navbar = () => {
             <Link
               to="/products"
               onClick={closeMenu}
+              data-cursor-text="SHOP"
               className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-[#e2c17d]"
             >
               {bn ? "কেনাকাটা শুরু করুন" : "Start shopping"}
@@ -557,6 +579,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={toggleLanguage}
+              data-cursor-text="LANG"
               className="flex items-center gap-2 border border-primary/20 px-4 py-3 text-xs font-bold text-primary transition hover:bg-primary hover:text-white"
             >
               <Globe size={16} />
@@ -566,6 +589,7 @@ const Navbar = () => {
             <Link
               to="/cart"
               onClick={closeMenu}
+              data-cursor-text="CART"
               className="flex items-center gap-2 bg-primary px-4 py-3 text-xs font-bold text-white"
             >
               <ShoppingBag size={16} />
@@ -578,6 +602,7 @@ const Navbar = () => {
 
           <a
             href="tel:+8801644945406"
+            data-cursor-text="CONTACT"
             className="mt-4 block text-center text-[11px] text-[#777e70]"
           >
             {t("header.announcement.needHelp")} · +880 1644-945406

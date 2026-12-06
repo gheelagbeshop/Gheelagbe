@@ -255,11 +255,11 @@ const CheckoutPage = () => {
       <section className="border-b border-[#E8E4D9] bg-white">
         <div className="mx-auto max-w-7xl px-4 py-9 sm:px-6 lg:px-8">
           <div className="mb-3 flex items-center gap-2 text-sm text-[#6F746B]">
-            <Link to="/" className="hover:text-[#254D32]">
+            <Link to="/" data-cursor-text="VIEW" className="hover:text-[#254D32]">
               {t("checkout.hero.home")}
             </Link>
             <span>/</span>
-            <Link to="/cart" className="hover:text-[#254D32]">
+            <Link to="/cart" data-cursor-text="CART" className="hover:text-[#254D32]">
               {t("checkout.hero.cart")}
             </Link>
             <span>/</span>
@@ -306,6 +306,7 @@ const CheckoutPage = () => {
                       name="fullName"
                       value={formData.fullName}
                       onChange={handleChange}
+                      data-cursor-text="TYPE"
                       placeholder={t("checkout.customer.fullNamePlaceholder")}
                       className={inputClass("fullName")}
                     />
@@ -320,6 +321,7 @@ const CheckoutPage = () => {
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
+                      data-cursor-text="TYPE"
                       placeholder={t("checkout.customer.phonePlaceholder")}
                       type="tel"
                       className={inputClass("phone")}
@@ -335,6 +337,7 @@ const CheckoutPage = () => {
                       name="alternatePhone"
                       value={formData.alternatePhone}
                       onChange={handleChange}
+                      data-cursor-text="TYPE"
                       placeholder={t("checkout.customer.alternatePhonePlaceholder")}
                       type="tel"
                       className={inputClass("alternatePhone")}
@@ -350,6 +353,7 @@ const CheckoutPage = () => {
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
+                      data-cursor-text="TYPE"
                       placeholder={t("checkout.customer.emailPlaceholder")}
                       type="email"
                       className={inputClass("email")}
@@ -393,6 +397,8 @@ const CheckoutPage = () => {
                     ].map((zone) => (
                       <label
                         key={zone.value}
+                        data-cursor="hover"
+                        data-cursor-text="SELECT"
                         className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition ${
                           formData.zone === zone.value
                             ? "border-[#254D32] bg-[#E8F0E8]"
@@ -404,6 +410,7 @@ const CheckoutPage = () => {
                           name="zone"
                           value={zone.value}
                           checked={formData.zone === zone.value}
+                          data-cursor-text="SELECT"
                           onChange={handleChange}
                           className="accent-[#254D32]"
                         />
@@ -427,6 +434,7 @@ const CheckoutPage = () => {
                       name="district"
                       value={formData.district}
                       onChange={handleChange}
+                      data-cursor-text="TYPE"
                       placeholder={t("checkout.delivery.districtPlaceholder")}
                       readOnly={formData.zone === "inside-dhaka"}
                       className={`${inputClass("district")} ${
@@ -446,6 +454,7 @@ const CheckoutPage = () => {
                       name="area"
                       value={formData.area}
                       onChange={handleChange}
+                      data-cursor-text="TYPE"
                       placeholder={t("checkout.delivery.areaPlaceholder")}
                       className={inputClass("area")}
                     />
@@ -460,6 +469,7 @@ const CheckoutPage = () => {
                       name="address"
                       value={formData.address}
                       onChange={handleChange}
+                      data-cursor-text="TYPE"
                       rows={4}
                       placeholder={t("checkout.delivery.addressPlaceholder")}
                       className={`${inputClass("address")} resize-none`}
@@ -513,6 +523,7 @@ const CheckoutPage = () => {
                   name="notes"
                   value={formData.notes}
                   onChange={handleChange}
+                  data-cursor-text="TYPE"
                   rows={3}
                   placeholder={t("checkout.notes.placeholder")}
                   className={`${inputClass("notes")} resize-none`}
@@ -572,6 +583,7 @@ const CheckoutPage = () => {
                     <input
                       value={couponInput}
                       onChange={(event) => setCouponInput(event.target.value)}
+                      data-cursor-text="TYPE"
                       placeholder={t("checkout.summary.couponPlaceholder")}
                       disabled={Boolean(appliedCoupon)}
                       className="min-w-0 flex-1 rounded-xl border border-[#E8E4D9] px-3 py-3 text-sm uppercase outline-none focus:border-[#254D32] disabled:bg-[#F7F3E9]"
@@ -581,6 +593,7 @@ const CheckoutPage = () => {
                       <button
                         type="button"
                         onClick={removeCoupon}
+                        data-cursor-text="REMOVE"
                         className="rounded-xl border border-red-200 px-4 text-sm font-semibold text-red-500"
                       >
                         {t("checkout.summary.remove")}
@@ -589,6 +602,7 @@ const CheckoutPage = () => {
                       <button
                         type="button"
                         onClick={applyCoupon}
+                        data-cursor-text="APPLY"
                         className="rounded-xl bg-[#E8F0E8] px-4 text-sm font-bold text-[#254D32] hover:bg-[#dce9dc]"
                       >
                         {t("checkout.summary.apply")}
@@ -648,6 +662,7 @@ const CheckoutPage = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
+                  data-cursor-text="SUBMIT"
                   className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#254D32] px-5 py-4 font-bold text-white transition hover:bg-[#193B26] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {isSubmitting
@@ -675,6 +690,7 @@ const CheckoutPage = () => {
 
               <Link
                 to="/cart"
+                data-cursor-text="CART"
                 className="flex items-center justify-center gap-2 text-sm font-semibold text-[#254D32] hover:underline"
               >
                 <ArrowLeft size={16} />

@@ -29,6 +29,7 @@ export default function BackToTopButton() {
           type="button"
           aria-label="Back to top"
           title="Back to top"
+          data-cursor-text="TOP"
           onClick={scrollToTop}
           initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }}
           animate={

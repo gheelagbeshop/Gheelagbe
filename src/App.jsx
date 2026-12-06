@@ -17,6 +17,7 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import WhatsAppButton from "./components/WhatsAppButton";
 import BackToTopButton from "./components/BackToTopButton";
 import MaintenancePage from "./Pages/MaintenancePage";
+import CustomCursor from "./components/CustomCursor";
 
 const MAINTENANCE_MODE =
   import.meta.env.VITE_MAINTENANCE_MODE === "true";
@@ -45,6 +46,7 @@ const router = createBrowserRouter([
 export default function App() {
   return (
     <LanguageProvider>
+      <CustomCursor />
        {MAINTENANCE_MODE ? (
         <MaintenancePage />
       ) : (

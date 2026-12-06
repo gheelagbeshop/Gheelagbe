@@ -69,6 +69,7 @@ const WhatsAppButton = () => {
         rel="noopener noreferrer"
         aria-label="Chat with GheeLagbe on WhatsApp"
         title="Chat with us on WhatsApp"
+        data-cursor-text="CHAT"
         whileHover={shouldReduceMotion ? {} : { scale: 1.13 }}
         whileTap={shouldReduceMotion ? {} : { scale: 0.92 }}
         className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_5px_20px_rgba(37,211,102,0.4)] transition-colors duration-300 hover:bg-[#20BA5A] hover:shadow-[0_8px_28px_rgba(37,211,102,0.55)] sm:h-16 sm:w-16"

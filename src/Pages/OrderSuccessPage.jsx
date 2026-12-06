@@ -180,6 +180,7 @@ const OrderSuccessPage = () => {
 
           <Link
             to="/products"
+            data-cursor-text="SHOP"
             className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#254D32] px-6 py-4 font-bold text-white transition hover:bg-[#193B26]"
           >
             <ShoppingBag size={18} />

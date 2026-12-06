@@ -60,6 +60,7 @@ export default function ProductDetails() {
         </p>
         <Link
           to="/products"
+          data-cursor-text="SHOP"
           className="mt-6 rounded-full bg-[#254D32] px-7 py-3 font-bold text-white"
         >
           {t("productDetails.notFound.button")}
@@ -139,11 +140,11 @@ export default function ProductDetails() {
         <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-8">
           {/* BREADCRUMB */}
           <div className="mb-8 flex flex-wrap items-center gap-2 text-xs text-[#8A8D84]">
-            <Link to="/" className="hover:text-[#254D32]">
+            <Link to="/" data-cursor-text="VIEW" className="hover:text-[#254D32]">
               {t("productDetails.breadcrumb.home")}
             </Link>
             <span>/</span>
-            <Link to="/products" className="hover:text-[#254D32]">
+            <Link to="/products" data-cursor-text="SHOP" className="hover:text-[#254D32]">
               {t("productDetails.breadcrumb.shop")}
             </Link>
             <span>/</span>
@@ -154,6 +155,7 @@ export default function ProductDetails() {
 
           <Link
             to="/products"
+            data-cursor-text="SHOP"
             className="mb-7 inline-flex items-center gap-2 text-sm font-semibold text-[#254D32]"
           >
             <ArrowLeft size={17} />
@@ -261,6 +263,7 @@ export default function ProductDetails() {
                 <div className="flex h-14 items-center rounded-xl border border-[#E8E4D9] bg-white">
                   <button
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                    data-cursor-text="MINUS"
                     className="px-4 text-[#254D32]"
                     aria-label={t("productDetails.quantity.decreaseAria")}
                   >
@@ -271,6 +274,7 @@ export default function ProductDetails() {
                   </span>
                   <button
                     onClick={() => setQuantity((q) => q + 1)}
+                    data-cursor-text="PLUS"
                     className="px-4 text-[#254D32]"
                     aria-label={t("productDetails.quantity.increaseAria")}
                   >
@@ -280,6 +284,7 @@ export default function ProductDetails() {
 
                 <button
                   onClick={toggleWishlist}
+                  data-cursor-text="WISHLIST"
                   className={`flex h-14 w-14 items-center justify-center rounded-xl border transition ${
                     wishlisted
                       ? "border-[#254D32] bg-[#254D32] text-white"
@@ -298,6 +303,7 @@ export default function ProductDetails() {
                 <button
                   onClick={handleAddToCart}
                   disabled={!product.inStock}
+                  data-cursor-text="ADD"
                   className="flex items-center justify-center gap-2 rounded-xl border-2 border-[#254D32] px-5 py-4 text-sm font-bold text-[#254D32] transition hover:bg-[#E8F0E8] disabled:opacity-50"
                 >
                   <ShoppingBag size={18} />
@@ -307,6 +313,7 @@ export default function ProductDetails() {
                 <button
                   onClick={handleBuyNow}
                   disabled={!product.inStock}
+                  data-cursor-text="BUY"
                   className="flex items-center justify-center gap-2 rounded-xl bg-[#254D32] px-5 py-4 text-sm font-bold text-white transition hover:bg-[#193B26] disabled:opacity-50"
                 >
                   {t("productDetails.buyNow")}
@@ -363,6 +370,7 @@ export default function ProductDetails() {
                 </div>
                 <Link
                   to="/products"
+                  data-cursor-text="SHOP"
                   className="hidden items-center gap-2 text-sm font-bold text-[#254D32] sm:flex"
                 >
                   {t("productDetails.related.viewAll")} <ArrowRight size={17} />
@@ -374,6 +382,7 @@ export default function ProductDetails() {
                   <Link
                     key={item.id}
                     to={`/product/${item.slug}`}
+                    data-cursor-text="VIEW"
                     className="group overflow-hidden rounded-2xl border border-[#E8E4D9] bg-white"
                   >
                     <div className="aspect-[4/3] overflow-hidden bg-[#F0EBDD]">
