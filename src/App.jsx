@@ -45,23 +45,19 @@ const router = createBrowserRouter([
   },
 ]);
 
-const isDocumentReadyInitially = () => {
-  if (typeof document === "undefined") return true;
-  const docComplete = document.readyState === "complete";
-  const fontsLoaded =
-    !document.fonts || document.fonts.status === "loaded";
-  return docComplete && fontsLoaded;
-};
+const MINIMUM_LOADING_DURATION_MS = 1000;
 
 const getInitialProgress = () => {
   if (typeof document === "undefined") return 100;
-  if (document.readyState === "complete") return 85;
+  if (document.readyState === "complete") return 80;
   if (document.readyState === "interactive") return 55;
   return 25;
 };
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(() => !isDocumentReadyInitially());
+  const [isLoading, setIsLoading] = useState(
+    () => typeof document !== "undefined"
+  );
   const [loadingProgress, setLoadingProgress] = useState(getInitialProgress);
 
   useEffect(() => {
@@ -69,10 +65,39 @@ export default function App() {
 
     let cancelled = false;
     let rafId = null;
+    let finishTimer = null;
+    const startedAt = performance.now();
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const minDuration = prefersReducedMotion ? 0 : MINIMUM_LOADING_DURATION_MS;
+
     let domLoaded = document.readyState !== "loading";
     let windowLoaded = document.readyState === "complete";
     let fontsSettled =
       !document.fonts || document.fonts.status === "loaded";
+
+    const finishLoading = () => {
+      if (cancelled) return;
+      setLoadingProgress(100);
+
+      const elapsed = performance.now() - startedAt;
+      const remaining = Math.max(0, minDuration - elapsed);
+
+      if (remaining > 0) {
+        finishTimer = window.setTimeout(() => {
+          if (!cancelled) {
+            setIsLoading(false);
+          }
+        }, remaining);
+      } else {
+        rafId = requestAnimationFrame(() => {
+          if (!cancelled) {
+            setIsLoading(false);
+          }
+        });
+      }
+    };
 
     const updateProgress = () => {
       if (cancelled) return;
@@ -85,12 +110,7 @@ export default function App() {
       setLoadingProgress((prev) => Math.max(prev, next));
 
       if (windowLoaded && fontsSettled) {
-        setLoadingProgress(100);
-        rafId = requestAnimationFrame(() => {
-          if (!cancelled) {
-            setIsLoading(false);
-          }
-        });
+        finishLoading();
       }
     };
 
@@ -135,6 +155,9 @@ export default function App() {
       cancelled = true;
       if (rafId !== null) {
         cancelAnimationFrame(rafId);
+      }
+      if (finishTimer !== null) {
+        window.clearTimeout(finishTimer);
       }
       document.removeEventListener(
         "DOMContentLoaded",

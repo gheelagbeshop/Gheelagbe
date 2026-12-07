@@ -55,7 +55,7 @@ const LoadingScreen = ({
               : {
                   opacity: 0,
                   scale: 1.015,
-                  transition: { duration: 0.45, ease: easeEditorial },
+                  transition: { duration: 0.55, ease: easeEditorial },
                 }
           }
           className="fixed inset-0 z-[99990] flex flex-col items-center justify-center overflow-hidden bg-[#FFF9EE] px-6 text-[#193B26] select-none"
@@ -175,7 +175,7 @@ const LoadingScreen = ({
                   transition={
                     shouldReduceMotion
                       ? { duration: 0.15 }
-                      : { duration: 0.35, ease: easeEditorial }
+                      : { duration: 0.5, ease: easeEditorial }
                   }
                 />
 
