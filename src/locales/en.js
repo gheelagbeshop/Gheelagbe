@@ -550,5 +550,7 @@ export const en = {
   common: {
     currency: "৳",
     loading: "Loading...",
+    preparingMessage: "Preparing something pure for you...",
+    loadingTagline: "Purity · Tradition · Trust",
   },
 };
