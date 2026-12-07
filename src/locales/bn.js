@@ -550,5 +550,7 @@ export const bn = {
   common: {
     currency: "৳",
     loading: "লোড হচ্ছে...",
+    preparingMessage: "আপনার জন্য খাঁটি কিছু প্রস্তুত হচ্ছে...",
+    loadingTagline: "বিশুদ্ধতা · ঐতিহ্য · বিশ্বাস",
   },
 };

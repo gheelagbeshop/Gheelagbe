@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { LanguageProvider } from "./context/LanguageContext";
 
@@ -18,6 +19,7 @@ import WhatsAppButton from "./components/WhatsAppButton";
 import BackToTopButton from "./components/BackToTopButton";
 import MaintenancePage from "./Pages/MaintenancePage";
 import CustomCursor from "./components/CustomCursor";
+import LoadingScreen from "./components/LoadingScreen";
 
 const MAINTENANCE_MODE =
   import.meta.env.VITE_MAINTENANCE_MODE === "true";
@@ -43,11 +45,110 @@ const router = createBrowserRouter([
   },
 ]);
 
+const isDocumentReadyInitially = () => {
+  if (typeof document === "undefined") return true;
+  const docComplete = document.readyState === "complete";
+  const fontsLoaded =
+    !document.fonts || document.fonts.status === "loaded";
+  return docComplete && fontsLoaded;
+};
+
+const getInitialProgress = () => {
+  if (typeof document === "undefined") return 100;
+  if (document.readyState === "complete") return 85;
+  if (document.readyState === "interactive") return 55;
+  return 25;
+};
+
 export default function App() {
+  const [isLoading, setIsLoading] = useState(() => !isDocumentReadyInitially());
+  const [loadingProgress, setLoadingProgress] = useState(getInitialProgress);
+
+  useEffect(() => {
+    if (!isLoading) return undefined;
+
+    let cancelled = false;
+    let rafId = null;
+    let domLoaded = document.readyState !== "loading";
+    let windowLoaded = document.readyState === "complete";
+    let fontsSettled =
+      !document.fonts || document.fonts.status === "loaded";
+
+    const updateProgress = () => {
+      if (cancelled) return;
+
+      let next = 25;
+      if (domLoaded) next = 50;
+      if (fontsSettled) next = Math.max(next, 75);
+      if (windowLoaded) next = fontsSettled ? 100 : 90;
+
+      setLoadingProgress((prev) => Math.max(prev, next));
+
+      if (windowLoaded && fontsSettled) {
+        setLoadingProgress(100);
+        rafId = requestAnimationFrame(() => {
+          if (!cancelled) {
+            setIsLoading(false);
+          }
+        });
+      }
+    };
+
+    const handleDOMContentLoaded = () => {
+      domLoaded = true;
+      updateProgress();
+    };
+
+    const handleWindowLoad = () => {
+      domLoaded = true;
+      windowLoaded = true;
+      updateProgress();
+    };
+
+    if (windowLoaded && fontsSettled) {
+      rafId = requestAnimationFrame(updateProgress);
+    }
+
+    if (!domLoaded) {
+      document.addEventListener("DOMContentLoaded", handleDOMContentLoaded, {
+        once: true,
+      });
+    }
+
+    if (!windowLoaded) {
+      window.addEventListener("load", handleWindowLoad, { once: true });
+    }
+
+    if (!fontsSettled && document.fonts?.ready) {
+      document.fonts.ready
+        .then(() => {
+          fontsSettled = true;
+          updateProgress();
+        })
+        .catch(() => {
+          fontsSettled = true;
+          updateProgress();
+        });
+    }
+
+    return () => {
+      cancelled = true;
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+      document.removeEventListener(
+        "DOMContentLoaded",
+        handleDOMContentLoaded
+      );
+      window.removeEventListener("load", handleWindowLoad);
+    };
+  }, [isLoading]);
+
   return (
     <LanguageProvider>
       <CustomCursor />
-       {MAINTENANCE_MODE ? (
+      <LoadingScreen isVisible={isLoading} progress={loadingProgress} />
+      {MAINTENANCE_MODE ? (
         <MaintenancePage />
       ) : (
         <>
@@ -56,7 +157,7 @@ export default function App() {
           <BackToTopButton />
         </>
       )}
-      
+
       <Analytics />
       <SpeedInsights />
     </LanguageProvider>
