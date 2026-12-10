@@ -30,7 +30,53 @@ import SEO from "../components/SEO";
 
 const MAX_PRICE = Math.max(...products.map((p) => p.price));
 
+
 const formatPrice = (price) => `৳${price.toLocaleString("en-BD")}`;
+
+// Displays a branded skeleton until the product image has loaded.
+function ProductImage({
+  src,
+  alt,
+  className = "",
+  imageClassName = "",
+  loading = "lazy",
+}) {
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [hasError, setHasError] = useState(false);
+
+  return (
+    <div
+      className={`relative h-full w-full overflow-hidden bg-[#E8F0E8] ${className}`}
+      aria-busy={!isLoaded && !hasError}
+    >
+      {!isLoaded && !hasError && (
+        <div
+          aria-hidden="true"
+          className="skeleton-shimmer absolute inset-0"
+        />
+      )}
+
+      {hasError ? (
+        <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#E8F0E8] text-[#254D32]">
+          <Package size={28} strokeWidth={1.5} />
+          <span className="text-xs font-medium">Image unavailable</span>
+        </div>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          loading={loading}
+          decoding="async"
+          onLoad={() => setIsLoaded(true)}
+          onError={() => setHasError(true)}
+          className={`${imageClassName} transition-opacity duration-500 ${
+            isLoaded ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      )}
+    </div>
+  );
+}
 
 function ProductCard({
   product,
@@ -50,11 +96,11 @@ function ProductCard({
     <article className="group relative overflow-hidden rounded-2xl border border-[#E8E4D9] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl">
       <div className="relative aspect-[4/3] overflow-hidden bg-[#F5F1E7]">
         <Link to={`/product/${product.slug}`} data-cursor-text="VIEW">
-          <img
+          <ProductImage
             src={product.image}
             alt={productName}
-            loading="lazy"
-            className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+            className="h-full w-full"
+            imageClassName="h-full w-full object-cover transition duration-700 group-hover:scale-110"
           />
         </Link>
 
@@ -581,10 +627,12 @@ export default function Products() {
                   className="group relative col-span-2 overflow-hidden rounded-[28px] bg-white shadow-xl shadow-[#254D32]/10 transition duration-500 hover:-translate-y-1 sm:col-span-1 sm:row-span-2"
                 >
                   <div className="aspect-[4/5] overflow-hidden sm:aspect-[3/5]">
-                    <img
+                    <ProductImage
                       src={heroProducts[0].image}
                       alt={getProductName(heroProducts[0], language)}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                      loading="eager"
+                      className="h-full w-full"
+                      imageClassName="h-full w-full object-cover transition duration-700 group-hover:scale-110"
                     />
                   </div>
 
@@ -612,10 +660,11 @@ export default function Products() {
                   className="group relative overflow-hidden rounded-[24px] bg-white shadow-lg shadow-[#254D32]/10 transition duration-500 hover:-translate-y-1"
                 >
                   <div className="aspect-[4/3] overflow-hidden">
-                    <img
+                    <ProductImage
                       src={heroProducts[1].image}
                       alt={getProductName(heroProducts[1], language)}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                      className="h-full w-full"
+                      imageClassName="h-full w-full object-cover transition duration-700 group-hover:scale-110"
                     />
                   </div>
 
@@ -638,10 +687,11 @@ export default function Products() {
                   className="group relative overflow-hidden rounded-[24px] bg-white shadow-lg shadow-[#254D32]/10 transition duration-500 hover:-translate-y-1"
                 >
                   <div className="aspect-[4/3] overflow-hidden">
-                    <img
+                    <ProductImage
                       src={heroProducts[2].image}
                       alt={getProductName(heroProducts[2], language)}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-110"
+                      className="h-full w-full"
+                      imageClassName="h-full w-full object-cover transition duration-700 group-hover:scale-110"
                     />
                   </div>
 
